@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Riders</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* MINIMAL CUSTOM CSS: Only what Bootstrap cannot do natively */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Non-standard brand colors */
+        .bg-brand {
+            background-color: #ff6e40;
+        }
+
+        .text-brand {
+            color: #ff6e40;
+        }
+
+        .btn-brand {
+            background-color: #ff6e40;
+            color: white;
+            border: none;
+        }
+
+        .btn-brand:hover {
+            background-color: #e65c2e;
+            color: white;
+        }
+
+        /* Custom timeline connections (Bootstrap doesn't have this natively) */
+        .timeline {
+            border-left: 2px solid white;
+            padding-left: 15px;
+            margin-left: 10px;
+            position: relative;
+        }
+
+        .timeline::before,
+        .timeline::after {
+            content: '';
+            position: absolute;
+            left: -6px;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .timeline::before {
+            top: 4px;
+        }
+
+        .timeline::after {
+            bottom: 4px;
+        }
+
+        /* Custom hover transition for ride cards */
+        .ride-card-hover {
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .ride-card-hover:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        /* Responsive Map Height Fix */
+        .map-iframe {
+            border: 0;
+            min-height: 550px;
+        }
+
+        @media (max-width: 991.98px) {
+            .map-iframe {
+                min-height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 border-bottom mb-4">
+        <div class="container">
+            <a class="navbar-brand fs-4 fw-bolder" href="#">Urban Riders</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#">Destination</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-bold text-dark" href="#">Sufi Ahmed</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-5">
+        <div class="row">
+
+            <div class="col-lg-4 mb-4">
+                <div class="bg-light rounded-3 p-3 p-md-4">
+
+                    <div class="results-list">
+                        <div class="bg-brand text-white rounded-3 p-3 p-md-4 mb-4">
+                            <div class="timeline">
+                                <div class="mb-3 fw-bold">Mirpur 1</div>
+                                <div class="fw-bold">Dhanmondi</div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-3 p-3 mt-3 shadow-sm ride-card-hover d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <img src="https://img.icons8.com/color/48/000000/car--v1.png" alt="Car Icon" width="45">
+                                <span class="ms-3 fw-bold fs-5">Car</span>
+                                <span class="ms-3 text-muted"><i class="fas fa-user-friends"></i> 4</span>
+                            </div>
+                            <div class="fw-bold fs-5">$67</div>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-3 p-3 mt-3 shadow-sm ride-card-hover d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <img src="https://img.icons8.com/color/48/000000/car--v1.png" alt="Car Icon" width="45">
+                                <span class="ms-3 fw-bold fs-5">Car</span>
+                                <span class="ms-3 text-muted"><i class="fas fa-user-friends"></i> 4</span>
+                            </div>
+                            <div class="fw-bold fs-5">$67</div>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-3 p-3 mt-3 shadow-sm ride-card-hover d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <img src="https://img.icons8.com/color/48/000000/car--v1.png" alt="Car Icon" width="45">
+                                <span class="ms-3 fw-bold fs-5">Car</span>
+                                <span class="ms-3 text-muted"><i class="fas fa-user-friends"></i> 4</span>
+                            </div>
+                            <div class="fw-bold fs-5">$67</div>
+                        </div>
+
+                        <button class="btn btn-brand w-100 fw-bold py-3 mt-4 shadow-sm">Search Rides</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="rounded-4 overflow-hidden h-100 shadow-sm border">
+                    <iframe class="map-iframe w-100"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14602.700312015076!2d90.3451036!3d23.7946261!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c0e96fce29dd%3A0x6ccd9e51aba9e64d!2sMirpur-1%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd"
+                        allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
